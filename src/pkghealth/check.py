@@ -59,3 +59,14 @@ def check_package_health(package_dict: dict) -> dict:
         health_report[pkg] = pkg_info
 
     return health_report
+
+def check_environment_package() -> bool:
+    """check if the list of pacakges is installed in the current environment."""
+    try:
+        result = subprocess.run([
+            sys.executable, "-m", "pip", "list"],capture_output=True, text=True)
+        print(result.stdout)
+        return True
+    except Exception as e:
+        print(f"Error checking environment packages: {e}")
+        return False
